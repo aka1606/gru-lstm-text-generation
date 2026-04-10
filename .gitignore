@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.env
+venv/
+.venv/
+
+# macOS
+.DS_Store
+
+# PyTorch models (fichiers lourds)
+models/*.pt
+models/*.pth
+
+# Data (souvent trop lourde pour git)
+data/processed/
+
+# Jupyter
+.ipynb_checkpoints/

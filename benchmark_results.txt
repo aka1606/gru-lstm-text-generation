@@ -1,0 +1,73 @@
+    ======================================================================
+    BENCHMARK : GRU 512 vs LSTM 512
+    ======================================================================
+    Date: 2025-12-08 20:36
+    Device: mps
+    Vocabulaire: 65 caracteres
+    Validation: 92,392 chars | Test: 92,569 chars
+
+    ----------------------------------------------------------------------
+    MODELES
+    ----------------------------------------------------------------------
+    GRU 512:  4,794,433 parametres
+    LSTM 512: 6,370,369 parametres
+
+    ----------------------------------------------------------------------
+    EVALUATION
+    ----------------------------------------------------------------------
+    GRU 512  -> Val Loss: 1.4100 | Perplexite: 4.10 | Accuracy: 56.76%
+    LSTM 512 -> Val Loss: 1.4177 | Perplexite: 4.13 | Accuracy: 56.54%
+    GRU 512  -> Test Loss: 1.4119 | Perplexite: 4.10 | Accuracy: 56.68%
+    LSTM 512 -> Test Loss: 1.4178 | Perplexite: 4.13 | Accuracy: 56.34%
+
+    ----------------------------------------------------------------------
+    TABLEAU RECAPITULATIF
+    ----------------------------------------------------------------------
+    Metrique                     GRU 512        LSTM 512      Gagnant
+    ----------------------------------------------------------------------
+    Parametres                 4,794,433       6,370,369          GRU
+    Val Loss                      1.4100          1.4177          GRU
+    Val Perplexite                  4.10            4.13          GRU
+    Val Accuracy (%)               56.76           56.54          GRU
+    Test Loss                     1.4119          1.4178          GRU
+
+    ----------------------------------------------------------------------
+    GENERATION DE TEXTE (prompt: 'The king')
+    ----------------------------------------------------------------------
+
+    GRU 512:
+    ----------------------------------------
+    The king comes.
+    Good lord, I do what you have no loss
+    This is a welcome, dear sister; therefore,
+    Would more than a fool and put of justice,
+    Are the less, which have ready to the punish;
+    To bear thee, if it be so much as if
+    I do their father's a horse.
+    O, my good lords, my thiends and thousand,
+    They were thy
+
+    LSTM 512:
+    ----------------------------------------
+    The king of sooner shall be the rest,
+    Our person! what not?
+    Well, that is not a torture to him.
+    Be contentling for deeps so well more beggars,
+    That appear to under the manners too.
+    And a knowledge with his house speech.
+    Stay, I would be not to keep your hope,z
+    Myself more welcome's shook by me have to use
+    Fo
+
+    ======================================================================
+    CONCLUSION
+    ======================================================================
+    Le GRU 512 est MEILLEUR (3/3 victoires)
+    Amelioration de 0.5% sur le Val Loss
+    Avantage: 1,575,936 parametres en moins
+
+    Explication:
+    - Le GRU a 2 portes (reset, update) vs 3 pour LSTM (forget, input, output)
+    - Le GRU est plus simple donc generalise mieux sur petit dataset
+    - LSTM serait meilleur avec plus de donnees ou sequences plus longues
+    ======================================================================
